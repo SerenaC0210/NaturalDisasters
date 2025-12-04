@@ -13,6 +13,7 @@ struct SettingsView: View {
     @AppStorage("selectedLanguage") private var selectedLanguage = "en"
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     @AppStorage("refreshInterval") private var refreshInterval = 60 // in minutes
+    @AppStorage("apodNotificationEnabled") private var apodNotificationEnabled = true
     
     @State private var showingFeedbackSheet = false
     @State private var feedbackText = ""
@@ -60,6 +61,9 @@ struct SettingsView: View {
                 // Notifications
                 Section(String(localized: "notifications_section")) {
                     Toggle(String(localized: "enable_notifications"), isOn: $notificationsEnabled)
+                    
+                    Toggle("APOD Notification", isOn: $apodNotificationEnabled)
+                        .disabled(!notificationsEnabled)
                     
                     Picker(String(localized: "refresh_interval"), selection: $refreshInterval) {
                         Text(String(localized: "30_minutes")).tag(30)

@@ -9,25 +9,37 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @State private var selectedTab = 0
+    
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             // Tab 1 - Lists
             DisasterListsContent()
                 .tabItem {
                     Label(String(localized: "disasters_tab"), systemImage: "exclamationmark.triangle")
                 }
+                .tag(0)
             
             // Tab 2 - APOD
             APODView()
                 .tabItem {
                     Label(String(localized: "apod_tab"), systemImage: "photo")
                 }
+                .tag(1)
             
             // Tab 3 - Settings
             SettingsView()
                 .tabItem {
                     Label(String(localized: "settings_tab"), systemImage: "gear")
                 }
+                .tag(2)
+        }
+        .task {
+            // Send notification every time app launches
+            let granted = await NotificationManager.shared.requestAuthorization()
+            if granted {
+                NotificationManager.shared.scheduleWelcomeNotification()
+            }
         }
     }
     
@@ -36,7 +48,6 @@ struct ContentView: View {
         DisasterListView()
     }
 }
-
 struct DisasterListView: View {
     @State private var disasters: [DisasterEvent] = []
     @State private var isLoading = false
@@ -121,7 +132,7 @@ struct DisasterListView: View {
                             } header: {
                                 Text(String(localized: "current_disasters"))
                                     .font(.headline)
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(.custom)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
                                     .background(Color(UIColor.systemBackground))
@@ -157,7 +168,7 @@ struct DisasterListView: View {
                             } header: {
                                 Text(String(localized: "past_disasters"))
                                     .font(.headline)
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(.accentColor)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
                                     .background(Color(UIColor.systemBackground))
