@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct DisasterEvent: Codable, Identifiable {
+struct DisasterEvent: Codable, Identifiable, Equatable {
     let id: String
     let title: String
     let description: String?
@@ -18,31 +18,31 @@ struct DisasterEvent: Codable, Identifiable {
     let geometries: [Geometry]  
     let closed: String?
     
-    struct Category: Codable {
+    struct Category: Codable, Equatable {
         let id: Int
         let title: String
     }
     
-    struct Source: Codable {
+    struct Source: Codable, Equatable {
         let id: String
         let url: String
     }
     
-    struct Geometry: Codable {
+    struct Geometry: Codable, Equatable {
         let date: String
         let type: String
         let coordinates: [Double]
     }
     
-    var categoryName: String {
+    var categoryName: String{
         categories.first?.title ?? "Unknown"
     }
     
-    var isOpen: Bool {
+    var isOpen: Bool{
         closed == nil
     }
     
-    var closureStatus: String {
+    var closureStatus: String{
         closed == nil ? "Open" : "Closed"
     }
     
@@ -102,7 +102,7 @@ struct DisasterEvent: Codable, Identifiable {
     }
 }
 
-struct DisasterResponse: Codable {
+struct DisasterResponse: Codable, Equatable {
     let title: String
     let description: String
     let link: String

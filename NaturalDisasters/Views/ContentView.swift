@@ -99,10 +99,11 @@ struct DisasterListView: View {
                                 Text(String(localized: "no_current_disasters"))
                                     .foregroundColor(.secondary)
                             } else {
-                                ForEach(currentDisasters) { disaster in
+                                ForEach(Array(currentDisasters.enumerated()), id: \.element.id) { index, disaster in
                                     NavigationLink(destination: DetailView(event: disaster)) {
                                         DisasterRowView(disaster: disaster)
                                     }
+                                    .transition(.scale.combined(with: .opacity))
                                 }
                             }
                         }
@@ -112,14 +113,16 @@ struct DisasterListView: View {
                                 Text(String(localized: "no_past_disasters"))
                                     .foregroundColor(.secondary)
                             } else {
-                                ForEach(pastDisasters) { disaster in
+                                ForEach(Array(pastDisasters.enumerated()), id: \.element.id) { index, disaster in
                                     NavigationLink(destination: DetailView(event: disaster)) {
                                         DisasterRowView(disaster: disaster)
                                     }
+                                    .transition(.scale.combined(with: .opacity))
                                 }
                             }
                         }
                     }
+                    .animation(.spring(response: 0.6, dampingFraction: 0.8), value: disasters)
                 }
             }
             .navigationTitle(String(localized: "disasters_title"))
