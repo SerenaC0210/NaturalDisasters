@@ -38,13 +38,10 @@ struct ContentView: View {
     }
 }
 
-// Separate view for disaster lists
 struct DisasterListView: View {
     @State private var disasters: [DisasterEvent] = []
     @State private var isLoading = false
     @State private var errorMessage: String?
-    @State private var selectedEvent: DisasterEvent?
-    @State private var showingDetail = false
     
     private let nasaService = NASAService()
     
@@ -54,7 +51,6 @@ struct DisasterListView: View {
     
     var pastDisasters: [DisasterEvent] {
         disasters.filter { !$0.isOpen }.sorted { event1, event2 in
-            // Sort by most recent closure date
             guard let date1 = event1.closed, let date2 = event2.closed else {
                 return false
             }
@@ -66,47 +62,55 @@ struct DisasterListView: View {
         NavigationStack {
             ZStack {
                 if isLoading {
-                    ProgressView("Loading disasters...")
-                } else if let error = errorMessage {
                     VStack {
-                        Text("Error: \(error)")
-                            .foregroundColor(.red)
+                        ProgressView("Loading disasters...")
+                        Text("This may take a moment...")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .padding(.top, 8)
+                    }
+                } else if let error = errorMessage {
+                    VStack(spacing: 16) {
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.system(size: 50))
+                            .foregroundColor(.orange)
+                        Text("Error Loading Data")
+                            .font(.headline)
+                        Text(error)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
                         Button("Retry") {
                             Task {
                                 await loadDisasters()
                             }
                         }
+                        .buttonStyle(.borderedProminent)
                     }
                 } else {
                     List {
-                        // Current disasters section
                         Section("Current Disasters") {
                             if currentDisasters.isEmpty {
                                 Text("No current disasters")
                                     .foregroundColor(.secondary)
                             } else {
                                 ForEach(currentDisasters) { disaster in
-                                    DisasterRowView(disaster: disaster)
-                                        .onTapGesture {
-                                            selectedEvent = disaster
-                                            showingDetail = true
-                                        }
+                                    NavigationLink(destination: DetailView(event: disaster)) {
+                                        DisasterRowView(disaster: disaster)
+                                    }
                                 }
                             }
                         }
                         
-                        // Past disasters section
                         Section("Past Disasters") {
                             if pastDisasters.isEmpty {
                                 Text("No past disasters")
                                     .foregroundColor(.secondary)
                             } else {
                                 ForEach(pastDisasters) { disaster in
-                                    DisasterRowView(disaster: disaster)
-                                        .onTapGesture {
-                                            selectedEvent = disaster
-                                            showingDetail = true
-                                        }
+                                    NavigationLink(destination: DetailView(event: disaster)) {
+                                        DisasterRowView(disaster: disaster)
+                                    }
                                 }
                             }
                         }
@@ -119,11 +123,6 @@ struct DisasterListView: View {
             }
             .refreshable {
                 await loadDisasters()
-            }
-            .sheet(isPresented: $showingDetail) {
-                if let event = selectedEvent {
-                    DetailView(event: event)
-                }
             }
         }
     }

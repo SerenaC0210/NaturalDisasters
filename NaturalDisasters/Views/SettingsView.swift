@@ -23,7 +23,7 @@ struct SettingsView: View {
             Form {
                 // Section 1: Light/Dark Mode Toggle
                 Section("Appearance") {
-                    Toggle("Dark Mode", isOpen: $isDarkMode)
+                    Toggle("Dark Mode", isOn: $isDarkMode)
                         .onChange(of: isDarkMode) { _, newValue in
                             // Apply dark mode
                             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
@@ -44,7 +44,7 @@ struct SettingsView: View {
                 
                 // Section 3: Notifications
                 Section("Notifications") {
-                    Toggle("Enable Notifications", isOpen: $notificationsEnabled)
+                    Toggle("Enable Notifications", isOn: $notificationsEnabled)
                     
                     Picker("Refresh Interval", selection: $refreshInterval) {
                         Text("30 minutes").tag(30)
