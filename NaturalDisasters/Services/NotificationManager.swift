@@ -43,9 +43,9 @@ class NotificationManager: NSObject {
         
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
-                print("Error scheduling notification: \(error)")
+                print("❌ Error scheduling notification: \(error)")
             } else {
-                print("Notification scheduled successfully!")
+                print("✅ Notification scheduled successfully!")
             }
         }
     }

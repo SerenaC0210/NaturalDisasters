@@ -598,6 +598,9 @@
         }
       }
     },
+    "Enter feedback here..." : {
+
+    },
     "error" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -665,6 +668,9 @@
           }
         }
       }
+    },
+    "Feedback" : {
+
     },
     "feedback_section" : {
       "extractionState" : "manual",
@@ -1294,6 +1300,12 @@
         }
       }
     },
+    "Subject" : {
+
+    },
+    "Subject Title" : {
+
+    },
     "submit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1316,6 +1328,9 @@
           }
         }
       }
+    },
+    "Submit" : {
+
     },
     "submit_feedback" : {
       "extractionState" : "manual",

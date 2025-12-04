@@ -105,33 +105,68 @@ struct FeedbackSheet: View {
     @Binding var showingAlert: Bool
     @Environment(\.dismiss) private var dismiss
     
+    @State private var feedbackTitle = ""
+    
     var body: some View {
         NavigationStack {
-            VStack {
-                TextEditor(text: $feedbackText)
-                    .frame(minHeight: 200)
-                    .padding()
-                    .background(Color(.systemGray6))
-                    .cornerRadius(8)
-                    .padding()
+            VStack(alignment: .leading, spacing: 20) {
+                // Title
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Subject")
+                        .font(.headline)
+                        .foregroundColor(.primary)
+                    
+                    TextField("Subject Title", text: $feedbackTitle)
+                        .textFieldStyle(.roundedBorder)
+                        .padding(.horizontal)
+                }
+                
+                // Feedback text editor
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Feedback")
+                        .font(.headline)
+                        .foregroundColor(.primary)
+                    
+                    ZStack(alignment: .topLeading) {
+                        // Placeholder text
+                        if feedbackText.isEmpty {
+                            Text("Enter feedback here...")
+                                .foregroundColor(.gray.opacity(0.5))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 12)
+                        }
+                        
+                        TextEditor(text: $feedbackText)
+                            .frame(minHeight: 200)
+                            .scrollContentBackground(.hidden)
+                            .cornerRadius(8)
+                    }
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    )
+                    .padding(.horizontal)
+                }
                 
                 Spacer()
             }
-            .navigationTitle(String(localized: "feedback_title"))
+            .padding(.top, 20)
+            .navigationTitle("Feedback")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "cancel")) {
+                    Button("Cancel") {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "submit")) {
+                    Button("Submit") {
                         showingAlert = true
                         dismiss()
                         feedbackText = ""
+                        feedbackTitle = ""
                     }
-                    .disabled(feedbackText.isEmpty)
+                    .disabled(feedbackText.isEmpty || feedbackTitle.isEmpty)
                 }
             }
         }

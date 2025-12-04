@@ -32,6 +32,20 @@ struct ContentView: View {
                 }
                 .tag(2)
         }
+        .task {
+            print("App launched, checking notification setting...")
+            if apodNotificationEnabled {
+                print("APOD notification is enabled, requesting permission...")
+                let granted = await NotificationManager.shared.requestAuthorization()
+                print("Permission granted: \(granted)")
+                if granted {
+                    print("Scheduling notification...")
+                    NotificationManager.shared.scheduleWelcomeNotification()
+                }
+            } else {
+                print("APOD notification is disabled in settings")
+            }
+        }
     }
     
     @ViewBuilder
