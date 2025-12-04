@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		04CBE33F2EE1536A006C413C /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 04CBE33E2EE1536A006C413C /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		04CBE31D2EE1533B006C413C /* NaturalDisasters.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NaturalDisasters.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		04CBE33E2EE1536A006C413C /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +39,7 @@
 			children = (
 				04CBE31F2EE1533B006C413C /* NaturalDisasters */,
 				04CBE31E2EE1533B006C413C /* Products */,
+				04CBE33E2EE1536A006C413C /* .gitignore */,
 			);
 			sourceTree = "<group>";
 		};
@@ -109,6 +115,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				04CBE33F2EE1536A006C413C /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
