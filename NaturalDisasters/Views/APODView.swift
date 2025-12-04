@@ -12,6 +12,8 @@ struct APODView: View {
     @State private var isLoading = false
     @State private var errorMessage: String?
     
+    @State private var imageOpacity = 0.0
+    
     private let nasaService = NASAService()
     
     var body: some View {
@@ -23,12 +25,29 @@ struct APODView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
                             // Image
-                            AsyncImage(url: URL(string: photo.url)) { image in
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                            } placeholder: {
-                                ProgressView()
+                            AsyncImage(url: URL(string: photo.url)) { phase in
+                                switch phase {
+                                case .empty:
+                                    ProgressView()
+                                        .frame(height: 300)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .opacity(imageOpacity)
+                                        .onAppear {
+                                            withAnimation(.easeIn(duration: 0.8)) {
+                                                imageOpacity = 1.0 // fade in animation
+                                            }
+                                        }
+                                case .failure:
+                                    Image(systemName: "photo")
+                                        .font(.largeTitle)
+                                        .foregroundColor(.gray)
+                                        .frame(height: 300)
+                                @unknown default:
+                                    EmptyView()
+                                }
                             }
                             
                             // Title

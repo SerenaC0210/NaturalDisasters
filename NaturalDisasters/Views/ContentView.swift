@@ -49,7 +49,7 @@ struct DisasterListView: View {
     private let nasaService = NASAService()
     
     var currentDisasters: [DisasterEvent] {
-        Array(disasters.filter { $0.isOpen }.prefix(5)) // Limit of 5
+        Array(disasters.filter { $0.isOpen }.prefix(5))
     }
     
     var pastDisasters: [DisasterEvent] {
@@ -60,7 +60,7 @@ struct DisasterListView: View {
                 }
                 return date1 > date2
             }
-            .prefix(8)) // Limit to 8 most recent
+            .prefix(25))
     }
     
     var body: some View {
@@ -93,36 +93,78 @@ struct DisasterListView: View {
                         .buttonStyle(.borderedProminent)
                     }
                 } else {
-                    List {
-                        Section(String(localized: "current_disasters")) {
-                            if currentDisasters.isEmpty {
-                                Text(String(localized: "no_current_disasters"))
-                                    .foregroundColor(.secondary)
-                            } else {
-                                ForEach(Array(currentDisasters.enumerated()), id: \.element.id) { index, disaster in
-                                    NavigationLink(destination: DetailView(event: disaster)) {
-                                        DisasterRowView(disaster: disaster)
+                    ScrollView {
+                        LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
+                            // Current Disasters Section
+                            Section {
+                                if currentDisasters.isEmpty {
+                                    Text(String(localized: "no_current_disasters"))
+                                        .foregroundColor(.secondary)
+                                        .padding()
+                                } else {
+                                    ForEach(currentDisasters) { disaster in
+                                        NavigationLink(destination: DetailView(event: disaster)) {
+                                            DisasterRowView(disaster: disaster)
+                                                .padding(.horizontal)
+                                                .padding(.vertical, 8)
+                                        }
+                                        .buttonStyle(PlainButtonStyle())
+                                        .scrollTransition { content, phase in
+                                            content
+                                                .opacity(phase.isIdentity ? 1.0 : 0.3)
+                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.85)
+                                                .offset(x: phase.isIdentity ? 0 : -50)
+                                        }
+                                        
+                                        Divider()
+                                            .padding(.leading, 60)
                                     }
-                                    .transition(.scale.combined(with: .opacity))
                                 }
+                            } header: {
+                                Text(String(localized: "current_disasters"))
+                                    .font(.headline)
+                                    .foregroundColor(.primary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(Color(UIColor.systemBackground))
                             }
-                        }
-                        
-                        Section(String(localized: "past_disasters")) {
-                            if pastDisasters.isEmpty {
-                                Text(String(localized: "no_past_disasters"))
-                                    .foregroundColor(.secondary)
-                            } else {
-                                ForEach(Array(pastDisasters.enumerated()), id: \.element.id) { index, disaster in
-                                    NavigationLink(destination: DetailView(event: disaster)) {
-                                        DisasterRowView(disaster: disaster)
+                            
+                            // Past Disasters Section
+                            Section {
+                                if pastDisasters.isEmpty {
+                                    Text(String(localized: "no_past_disasters"))
+                                        .foregroundColor(.secondary)
+                                        .padding()
+                                } else {
+                                    ForEach(pastDisasters) { disaster in
+                                        NavigationLink(destination: DetailView(event: disaster)) {
+                                            DisasterRowView(disaster: disaster)
+                                                .padding(.horizontal)
+                                                .padding(.vertical, 8)
+                                        }
+                                        .buttonStyle(PlainButtonStyle())
+                                        .scrollTransition { content, phase in
+                                            content
+                                                .opacity(phase.isIdentity ? 1.0 : 0.3)
+                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.85)
+                                                .offset(x: phase.isIdentity ? 0 : -50)
+                                        }
+                                        
+                                        Divider()
+                                            .padding(.leading, 60)
                                     }
-                                    .transition(.scale.combined(with: .opacity))
                                 }
+                            } header: {
+                                Text(String(localized: "past_disasters"))
+                                    .font(.headline)
+                                    .foregroundColor(.primary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(Color(UIColor.systemBackground))
                             }
                         }
                     }
-                    .animation(.spring(response: 0.6, dampingFraction: 0.8), value: disasters)
+                    .scrollTargetBehavior(.paging)
                 }
             }
             .navigationTitle(String(localized: "disasters_title"))
@@ -142,7 +184,6 @@ struct DisasterListView: View {
         do {
             disasters = try await nasaService.fetchDisasters()
             
-            // debugging
             let openCount = disasters.filter { $0.isOpen }.count
             let closedCount = disasters.filter { !$0.isOpen }.count
             print("Open disasters: \(openCount)")
@@ -156,7 +197,6 @@ struct DisasterListView: View {
         isLoading = false
     }
 }
-
 // Row view for each disaster item
 struct DisasterRowView: View {
     let disaster: DisasterEvent

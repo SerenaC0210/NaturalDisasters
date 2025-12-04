@@ -9,7 +9,7 @@ import SwiftUI
 
 struct DetailView: View {
     let event: DisasterEvent
-    
+    @State private var statusPulse = false // animation
     @State private var showingShareSheet = false // action sheet
     
     var body: some View {
@@ -30,6 +30,13 @@ struct DetailView: View {
                         .background(event.isOpen ? Color.red.opacity(0.2) : Color.green.opacity(0.2))
                         .foregroundColor(event.isOpen ? .red : .green)
                         .cornerRadius(8)
+                        .scaleEffect(event.isOpen && statusPulse ? 1.1 : 1.0)
+                        .animation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true), value: statusPulse) // pulse animation 
+                        .onAppear {
+                            if event.isOpen {
+                                statusPulse = true
+                            }
+                        }
                     
                     Spacer()
                 }
