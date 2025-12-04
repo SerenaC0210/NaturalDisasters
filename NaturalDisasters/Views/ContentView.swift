@@ -10,24 +10,22 @@ import SwiftData
 
 struct ContentView: View {
     @State private var selectedTab = 0
+    @AppStorage("apodNotificationEnabled") private var apodNotificationEnabled = true
     
     var body: some View {
         TabView(selection: $selectedTab) {
-            // Tab 1 - Lists
             DisasterListsContent()
                 .tabItem {
                     Label(String(localized: "disasters_tab"), systemImage: "exclamationmark.triangle")
                 }
                 .tag(0)
             
-            // Tab 2 - APOD
             APODView()
                 .tabItem {
                     Label(String(localized: "apod_tab"), systemImage: "photo")
                 }
                 .tag(1)
             
-            // Tab 3 - Settings
             SettingsView()
                 .tabItem {
                     Label(String(localized: "settings_tab"), systemImage: "gear")
@@ -35,10 +33,17 @@ struct ContentView: View {
                 .tag(2)
         }
         .task {
-            // Send notification every time app launches
-            let granted = await NotificationManager.shared.requestAuthorization()
-            if granted {
-                NotificationManager.shared.scheduleWelcomeNotification()
+            print("App launched, checking notification setting...")
+            if apodNotificationEnabled {
+                print("APOD notification is enabled, requesting permission...")
+                let granted = await NotificationManager.shared.requestAuthorization()
+                print("Permission granted: \(granted)")
+                if granted {
+                    print("Scheduling notification...")
+                    NotificationManager.shared.scheduleWelcomeNotification()
+                }
+            } else {
+                print("APOD notification is disabled in settings")
             }
         }
     }

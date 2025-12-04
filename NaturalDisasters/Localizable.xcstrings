@@ -141,6 +141,9 @@
         }
       }
     },
+    "APOD Notification" : {
+
+    },
     "apod_tab" : {
       "extractionState" : "manual",
       "localizations" : {

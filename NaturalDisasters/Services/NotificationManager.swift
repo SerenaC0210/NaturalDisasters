@@ -5,18 +5,21 @@
 //  Created by Serena Chen on 12/4/25.
 //
 
-// NotificationManager.swift
 import Foundation
 import UserNotifications
 
-class NotificationManager {
+class NotificationManager: NSObject {
     static let shared = NotificationManager()
     
-    private init() {}
+    override private init() {
+        super.init()
+        UNUserNotificationCenter.current().delegate = self
+    }
     
     func requestAuthorization() async -> Bool {
         do {
             let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+            print("Notification permission granted: \(granted)")
             return granted
         } catch {
             print("Error requesting notification authorization: \(error)")
@@ -25,17 +28,16 @@ class NotificationManager {
     }
     
     func scheduleWelcomeNotification() {
-        // Clear notif
+        // Clear any existing notifications first
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-        UNUserNotificationCenter.current().removeAllDeliveredNotifications()
         
         let content = UNMutableNotificationContent()
-        content.title = "Today's Astronomy Photo of the Day! 🌟"
-        content.body = "Did you check out today's photo?"
+        content.title = "Natural Disasters 🌎"
+        content.body = "Check out today's Astronomy Photo of the Day!"
         content.sound = .default
         
-        // Trigger after 2 seconds
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+        // Trigger after 3 seconds
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)
         
         let request = UNNotificationRequest(identifier: "welcomeNotification", content: content, trigger: trigger)
         
@@ -52,5 +54,19 @@ class NotificationManager {
         UNUserNotificationCenter.current().setBadgeCount(0)
         UNUserNotificationCenter.current().removeAllDeliveredNotifications()
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+    }
+}
+
+// This extension allows notifications to show even when app is in foreground
+extension NotificationManager: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // Show notification even when app is open
+        completionHandler([.banner, .sound, .badge])
+    }
+    
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        // Handle notification tap
+        print("User tapped notification")
+        completionHandler()
     }
 }
