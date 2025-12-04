@@ -92,7 +92,7 @@ struct DetailView: View {
                 }
                 
                 // Location
-                if let firstGeometry = event.geometry.first {
+                if let firstGeometry = event.geometries.first {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Location")
                             .font(.headline)
@@ -139,9 +139,9 @@ struct DetailRow: View {
             title: "Wildfire - California",
             description: "A large wildfire burning in Northern California.",
             link: nil,
-            categories: [DisasterEvent.Category(id: "wildfires", title: "Wildfires")],
+            categories: [DisasterEvent.Category(id: 123, title: "Wildfires")],
             sources: [DisasterEvent.Source(id: "NASA", url: "https://nasa.gov")],
-            geometry: [DisasterEvent.Geometry(date: "2025-12-01", type: "Point", coordinates: [-122.4194, 37.7749])],
+            geometries: [DisasterEvent.Geometry(date: "2025-12-01", type: "Point", coordinates: [-122.4194, 37.7749])],
             closed: nil
         ))
     }

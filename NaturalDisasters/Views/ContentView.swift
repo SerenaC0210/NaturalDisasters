@@ -104,7 +104,7 @@ struct DisasterListView: View {
                             }
                         }
                         
-                        Section("Past Disasters (Most Recent 5)") {
+                        Section("Past Disasters (Most Recent 8)") {
                             if pastDisasters.isEmpty {
                                 Text("No past disasters")
                                     .foregroundColor(.secondary)
@@ -135,6 +135,14 @@ struct DisasterListView: View {
         
         do {
             disasters = try await nasaService.fetchDisasters()
+            
+            // Debug: Check how many open vs closed
+            let openCount = disasters.filter { $0.isOpen }.count
+            let closedCount = disasters.filter { !$0.isOpen }.count
+            print("Open disasters: \(openCount)")
+            print("Closed disasters: \(closedCount)")
+            print("Total disasters: \(disasters.count)")
+            
         } catch {
             errorMessage = error.localizedDescription
         }

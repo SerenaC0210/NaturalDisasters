@@ -14,11 +14,11 @@ struct DisasterEvent: Codable, Identifiable {
     let link: String?
     let categories: [Category]
     let sources: [Source]
-    let geometry: [Geometry]  
+    let geometries: [Geometry]  
     let closed: String?
     
     struct Category: Codable {
-        let id: String
+        let id: Int
         let title: String
     }
     
