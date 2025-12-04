@@ -71,7 +71,7 @@ struct APODView: View {
                             Text(photo.explanation)
                                 .font(.body)
                             
-                            // Copyright if available
+                            // Copyright
                             if let copyright = photo.copyright {
                                 Text("© \(copyright)")
                                     .font(.caption)

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct InfoView: View {
-    // Retrieve app information from Bundle
     private var appName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Unknown"
     }

@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct SettingsView: View {
-    // 4 settings
+    // 5 settings 
     @AppStorage("isDarkMode") private var isDarkMode = true
     @AppStorage("selectedLanguage") private var selectedLanguage = "en"
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
-    @AppStorage("refreshInterval") private var refreshInterval = 60 // in minutes
+    @AppStorage("refreshInterval") private var refreshInterval = 60
     @AppStorage("apodNotificationEnabled") private var apodNotificationEnabled = true
     
     @State private var showingFeedbackSheet = false
