@@ -8,7 +8,7 @@
 import SwiftUI
 import MapKit
 
-struct DisasterDetailView: View {
+struct DetailView: View {
     let event: DisasterEvent
     @Environment(\.dismiss) private var dismiss
     
@@ -137,7 +137,7 @@ struct DetailRow: View {
 }
 
 #Preview {
-    DisasterDetailView(event: DisasterEvent(
+    DetailView(event: DisasterEvent(
         id: "EONET_123",
         title: "Wildfire - California",
         description: "A large wildfire burning in Northern California.",
