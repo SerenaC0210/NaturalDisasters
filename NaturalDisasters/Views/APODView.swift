@@ -11,8 +11,7 @@ struct APODView: View {
     @State private var apodPhoto: APODPhoto?
     @State private var isLoading = false
     @State private var errorMessage: String?
-    
-    @State private var imageOpacity = 0.0
+    @State private var imageRotation = 0.0  // spin animation
     
     private let nasaService = NASAService()
     
@@ -24,7 +23,13 @@ struct APODView: View {
                 } else if let photo = apodPhoto {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
-                            // Image
+                            Text("Click the Image!")
+                                .font(.headline)
+                                .foregroundColor(.blue)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.bottom, 8)
+                            
+                            // spin animation
                             AsyncImage(url: URL(string: photo.url)) { phase in
                                 switch phase {
                                 case .empty:
@@ -34,10 +39,11 @@ struct APODView: View {
                                     image
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                        .opacity(imageOpacity)
-                                        .onAppear {
-                                            withAnimation(.easeIn(duration: 0.8)) {
-                                                imageOpacity = 1.0 // fade in animation
+                                        .rotationEffect(.degrees(imageRotation))
+                                        .onTapGesture {
+                                            // Spin the image when tapped
+                                            withAnimation(.spring(response: 0.8, dampingFraction: 0.6)) {
+                                                imageRotation += 360
                                             }
                                         }
                                 case .failure:
@@ -54,6 +60,7 @@ struct APODView: View {
                             Text(photo.title)
                                 .font(.title)
                                 .bold()
+                                .foregroundColor(.accent)
                             
                             // Date
                             Text(photo.date)
@@ -74,30 +81,27 @@ struct APODView: View {
                         .padding()
                     }
                 } else if let error = errorMessage {
-                    VStack(spacing: 16) {
-                        Image(systemName: "exclamationmark.triangle")
-                            .font(.system(size: 50))
-                            .foregroundColor(.orange)
-                        Text(String(localized: "error"))
-                            .font(.headline)
-                        Text(error)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                    VStack {
+                        Text("\(String(localized: "error")): \(error)")
+                            .foregroundColor(.red)
                         Button(String(localized: "retry")) {
                             Task {
                                 await loadAPOD()
                             }
                         }
-                        .buttonStyle(.borderedProminent)
                     }
                 }
             }
-            .navigationTitle(String(localized: "apod_title"))
-            .task {
-                await loadAPOD()
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(String(localized: "apod_title"))
+                        .font(.headline)
+                        .foregroundColor(.custom)
+                }
             }
-            .refreshable {
+            .task {
                 await loadAPOD()
             }
         }

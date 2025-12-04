@@ -308,6 +308,9 @@
     "Choose an action" : {
 
     },
+    "Click the Image!" : {
+
+    },
     "closed_on" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -773,6 +776,9 @@
           }
         }
       }
+    },
+    "ID: %@" : {
+
     },
     "language" : {
       "extractionState" : "manual",

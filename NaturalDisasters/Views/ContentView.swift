@@ -11,30 +11,26 @@ import SwiftData
 struct ContentView: View {
     var body: some View {
         TabView {
-            // Tab 1 - EONET
+            // Tab 1 - Lists
             DisasterListsContent()
                 .tabItem {
                     Label(String(localized: "disasters_tab"), systemImage: "exclamationmark.triangle")
-                        .foregroundColor(.accentColor)
                 }
             
             // Tab 2 - APOD
             APODView()
                 .tabItem {
                     Label(String(localized: "apod_tab"), systemImage: "photo")
-                        .foregroundColor(.custom)
                 }
             
             // Tab 3 - Settings
             SettingsView()
                 .tabItem {
                     Label(String(localized: "settings_tab"), systemImage: "gear")
-                        .foregroundColor(.accentColor)
                 }
         }
     }
     
-    // Event Details
     @ViewBuilder
     private func DisasterListsContent() -> some View {
         DisasterListView()
@@ -109,11 +105,13 @@ struct DisasterListView: View {
                                                 .padding(.vertical, 8)
                                         }
                                         .buttonStyle(PlainButtonStyle())
-                                        .scrollTransition { content, phase in
+                                        .scrollTransition { content, phase in // row scrolling animation
                                             content
-                                                .opacity(phase.isIdentity ? 1.0 : 0.3)
-                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.85)
-                                                .offset(x: phase.isIdentity ? 0 : -50)
+                                                .opacity(phase.isIdentity ? 1.0 : 0.0)
+                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.7)
+                                                .blur(radius: phase.isIdentity ? 0 : 5)
+                                                .rotationEffect(.degrees(phase.isIdentity ? 0 : -10))
+                                                .offset(x: phase.isIdentity ? 0 : -100)
                                         }
                                         
                                         Divider()
@@ -143,11 +141,13 @@ struct DisasterListView: View {
                                                 .padding(.vertical, 8)
                                         }
                                         .buttonStyle(PlainButtonStyle())
-                                        .scrollTransition { content, phase in
+                                        .scrollTransition { content, phase in // row scrolling animation
                                             content
-                                                .opacity(phase.isIdentity ? 1.0 : 0.3)
-                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.85)
-                                                .offset(x: phase.isIdentity ? 0 : -50)
+                                                .opacity(phase.isIdentity ? 1.0 : 0.0)
+                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.7)
+                                                .blur(radius: phase.isIdentity ? 0 : 5)
+                                                .rotationEffect(.degrees(phase.isIdentity ? 0 : -10))
+                                                .offset(x: phase.isIdentity ? 0 : -100)
                                         }
                                         
                                         Divider()
@@ -164,7 +164,6 @@ struct DisasterListView: View {
                             }
                         }
                     }
-                    .scrollTargetBehavior(.paging)
                 }
             }
             .navigationTitle(String(localized: "disasters_title"))
@@ -201,6 +200,9 @@ struct DisasterListView: View {
 struct DisasterRowView: View {
     let disaster: DisasterEvent
     
+    // pulse animation
+    @State private var statusPulse = false
+    
     var body: some View {
         HStack(spacing: 12) {
             // Disaster icon
@@ -216,17 +218,26 @@ struct DisasterRowView: View {
                     Text(disaster.title)
                         .font(.headline)
                     Spacer()
-                    Text(disaster.isOpen ? String(localized: "status_open") : String(localized: "status_closed"))
+                    Text(disaster.closureStatus)
                         .font(.caption)
+                        .bold()
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(disaster.isOpen ? Color.red.opacity(0.2) : Color.green.opacity(0.2))
+                        .background(disaster.isOpen ? Color.red.opacity(statusPulse ? 0.8 : 0.3) : Color.green.opacity(0.2))
                         .foregroundColor(disaster.isOpen ? .red : .green)
                         .cornerRadius(8)
+                        .scaleEffect(disaster.isOpen && statusPulse ? 1.15 : 1.0)
+                        .shadow(color: disaster.isOpen ? .red.opacity(statusPulse ? 0.6 : 0) : .clear, radius: statusPulse ? 8 : 0)
+                        .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: statusPulse) // pulse animation
+                        .onAppear {
+                            if disaster.isOpen {
+                                statusPulse = true
+                            }
+                        }
                 }
                 
                 HStack {
-                    Text("\(String(localized: "id_label")): \(disaster.id)")
+                    Text("ID: \(disaster.id)")
                         .font(.caption)
                         .foregroundColor(.secondary)
                     
@@ -234,14 +245,13 @@ struct DisasterRowView: View {
                     
                     Text(disaster.categoryName)
                         .font(.caption)
-                        .foregroundColor(.blue)
+                        .foregroundColor(disaster.categoryColor)
                 }
             }
         }
         .padding(.vertical, 4)
     }
 }
-
 #Preview {
     ContentView()
 }

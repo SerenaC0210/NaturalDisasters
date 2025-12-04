@@ -27,11 +27,12 @@ struct DetailView: View {
                         .bold()
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(event.isOpen ? Color.red.opacity(0.2) : Color.green.opacity(0.2))
+                        .background(event.isOpen ? Color.red.opacity(statusPulse ? 0.8 : 0.3) : Color.green.opacity(0.2))
                         .foregroundColor(event.isOpen ? .red : .green)
                         .cornerRadius(8)
-                        .scaleEffect(event.isOpen && statusPulse ? 1.1 : 1.0)
-                        .animation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true), value: statusPulse) // pulse animation 
+                        .scaleEffect(event.isOpen && statusPulse ? 1.15 : 1.0)
+                        .shadow(color: event.isOpen ? .red.opacity(statusPulse ? 0.6 : 0) : .clear, radius: statusPulse ? 8 : 0)
+                        .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: statusPulse) // pulse animation
                         .onAppear {
                             if event.isOpen {
                                 statusPulse = true
