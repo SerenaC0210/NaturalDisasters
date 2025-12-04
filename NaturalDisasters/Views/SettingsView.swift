@@ -90,7 +90,7 @@ struct SettingsView: View {
             .alert(String(localized: "language"), isPresented: $showingLanguageAlert) {
                 Button(String(localized: "ok"), role: .cancel) { }
             } message: {
-                Text("Please restart the app for the language change to take effect.")
+                Text(String(localized: "Please restart the app for the language change to take effect."))
             }
         }
     }

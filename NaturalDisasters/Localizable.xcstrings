@@ -9,7 +9,8 @@
             "value" : "%1$@: %2$.4f, %3$.4f"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "%@: %@" : {
       "localizations" : {
@@ -19,10 +20,11 @@
             "value" : "%1$@: %2$@"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "© %@" : {
-
+      "shouldTranslate" : false
     },
     "1_hour" : {
       "extractionState" : "manual",
@@ -554,7 +556,26 @@
       }
     },
     "English" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        }
+      }
     },
     "error" : {
       "extractionState" : "manual",
@@ -603,7 +624,26 @@
       }
     },
     "Español" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Español"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Español"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Español"
+          }
+        }
+      }
     },
     "feedback_section" : {
       "extractionState" : "manual",
@@ -675,7 +715,26 @@
       }
     },
     "Français" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Français"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Français"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Français"
+          }
+        }
+      }
     },
     "id_label" : {
       "extractionState" : "manual",
@@ -1023,7 +1082,26 @@
       }
     },
     "Please restart the app for the language change to take effect." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please restart the app for the language change to take effect."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicie la aplicación para que el cambio de idioma surta efecto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez redémarrer l'application pour que le changement de langue soit pris en compte."
+          }
+        }
+      }
     },
     "refresh_interval" : {
       "extractionState" : "manual",
@@ -1279,10 +1357,10 @@
       }
     },
     "中文" : {
-
+      "shouldTranslate" : false
     },
     "日本語" : {
-
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

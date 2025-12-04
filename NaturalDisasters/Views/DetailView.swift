@@ -6,53 +6,13 @@
 //
 
 import SwiftUI
-import MapKit
 
 struct DetailView: View {
     let event: DisasterEvent
     
-    // Create a map position from the first geometry coordinates
-    private var mapPosition: MapCameraPosition {
-        if let firstGeometry = event.geometries.first,
-           firstGeometry.coordinates.count >= 2 {
-            let coordinate = CLLocationCoordinate2D(
-                latitude: firstGeometry.coordinates[1],
-                longitude: firstGeometry.coordinates[0]
-            )
-            return .region(MKCoordinateRegion(
-                center: coordinate,
-                span: MKCoordinateSpan(latitudeDelta: 10, longitudeDelta: 10)
-            ))
-        }
-        return .automatic
-    }
-    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // Map at the top (if coordinates available)
-                if let firstGeometry = event.geometries.first,
-                   firstGeometry.coordinates.count >= 2 {
-                    Map(position: .constant(mapPosition)) {
-                        Annotation(event.title, coordinate: CLLocationCoordinate2D(
-                            latitude: firstGeometry.coordinates[1],
-                            longitude: firstGeometry.coordinates[0]
-                        )) {
-                            ZStack {
-                                Circle()
-                                    .fill(event.categoryColor)
-                                    .frame(width: 40, height: 40)
-                                    .shadow(radius: 3)
-                                
-                                Image(systemName: event.categoryIcon)
-                                    .foregroundColor(.white)
-                                    .font(.title3)
-                            }
-                        }
-                    }
-                    .frame(height: 250)
-                    .cornerRadius(12)
-                }
                 // Title
                 Text(event.title)
                     .font(.title)
