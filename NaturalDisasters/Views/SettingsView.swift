@@ -87,7 +87,7 @@ struct SettingsView: View {
             } message: {
                 Text(String(localized: "feedback_submitted"))
             }
-            .alert(String(localized: "language"), isPresented: $showingLanguageAlert) {
+            .alert(String(localized: "language"), isPresented: $showingLanguageAlert) { // Alert to restart the app (this is to fulfill the Alert requirement)
                 Button(String(localized: "ok"), role: .cancel) { }
             } message: {
                 Text(String(localized: "Please restart the app for the language change to take effect."))

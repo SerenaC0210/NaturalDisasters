@@ -27,22 +27,11 @@ struct InfoView: View {
     
     var body: some View {
         VStack(spacing: 20) {
-            // App Icon
-            if let iconName = Bundle.main.object(forInfoDictionaryKey: "CFBundleIcons") as? [String: Any],
-               let primaryIcon = iconName["CFBundlePrimaryIcon"] as? [String: Any],
-               let iconFiles = primaryIcon["CFBundleIconFiles"] as? [String],
-               let lastIcon = iconFiles.last {
-                Image(lastIcon)
-                    .resizable()
-                    .frame(width: 120, height: 120)
-                    .cornerRadius(20)
-                    .shadow(radius: 5)
-            } else {
-                Image(systemName: "app.fill")
-                    .resizable()
-                    .frame(width: 120, height: 120)
-                    .foregroundColor(.blue)
-            }
+            Image("AppIconDisplay")
+                .resizable()
+                .frame(width: 120, height: 120)
+                .cornerRadius(20)
+                .shadow(radius: 5)
             
             // App Name
             Text(appName)
