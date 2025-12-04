@@ -11,9 +11,10 @@ struct DisasterEvent: Codable, Identifiable {
     let id: String
     let title: String
     let description: String?
+    let link: String?
     let categories: [Category]
     let sources: [Source]
-    let geometries: [Geometry]
+    let geometry: [Geometry]  
     let closed: String?
     
     struct Category: Codable {
@@ -46,5 +47,8 @@ struct DisasterEvent: Codable, Identifiable {
 }
 
 struct DisasterResponse: Codable {
+    let title: String
+    let description: String
+    let link: String
     let events: [DisasterEvent]
 }

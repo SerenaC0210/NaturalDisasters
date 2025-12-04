@@ -8,6 +8,7 @@
 import SwiftUI
 import MapKit
 
+import SwiftUI
 
 struct DetailView: View {
     let event: DisasterEvent
@@ -90,17 +91,21 @@ struct DetailView: View {
                     DetailRow(label: "Closed On", value: closedDate)
                 }
                 
-                // Location (if available)
-                if let firstGeometry = event.geometries.first {
+                // Location
+                if let firstGeometry = event.geometry.first {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Location")
                             .font(.headline)
                         Text("Date: \(firstGeometry.date)")
                             .font(.body)
                             .foregroundColor(.secondary)
-                        Text("Coordinates: \(firstGeometry.coordinates[1], specifier: "%.4f"), \(firstGeometry.coordinates[0], specifier: "%.4f")")
-                            .font(.body)
-                            .foregroundColor(.secondary)
+                        
+                        // Coordinates
+                        if firstGeometry.coordinates.count >= 2 {
+                            Text("Coordinates: \(firstGeometry.coordinates[1], specifier: "%.4f"), \(firstGeometry.coordinates[0], specifier: "%.4f")")
+                                .font(.body)
+                                .foregroundColor(.secondary)
+                        }
                     }
                 }
             }
@@ -133,9 +138,10 @@ struct DetailRow: View {
             id: "EONET_123",
             title: "Wildfire - California",
             description: "A large wildfire burning in Northern California.",
+            link: nil,
             categories: [DisasterEvent.Category(id: "wildfires", title: "Wildfires")],
             sources: [DisasterEvent.Source(id: "NASA", url: "https://nasa.gov")],
-            geometries: [DisasterEvent.Geometry(date: "2025-12-01", type: "Point", coordinates: [-122.4194, 37.7749])],
+            geometry: [DisasterEvent.Geometry(date: "2025-12-01", type: "Point", coordinates: [-122.4194, 37.7749])],
             closed: nil
         ))
     }
