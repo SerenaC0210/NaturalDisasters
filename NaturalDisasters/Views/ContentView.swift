@@ -46,16 +46,18 @@ struct DisasterListView: View {
     private let nasaService = NASAService()
     
     var currentDisasters: [DisasterEvent] {
-        disasters.filter { $0.isOpen }
+        Array(disasters.filter { $0.isOpen }.prefix(5)) // Limit of 5
     }
     
     var pastDisasters: [DisasterEvent] {
-        disasters.filter { !$0.isOpen }.sorted { event1, event2 in
-            guard let date1 = event1.closed, let date2 = event2.closed else {
-                return false
+        Array(disasters.filter { !$0.isOpen }
+            .sorted { event1, event2 in
+                guard let date1 = event1.closed, let date2 = event2.closed else {
+                    return false
+                }
+                return date1 > date2
             }
-            return date1 > date2
-        }
+            .prefix(8)) // Limit to 8 most recent
     }
     
     var body: some View {
@@ -89,7 +91,7 @@ struct DisasterListView: View {
                     }
                 } else {
                     List {
-                        Section("Current Disasters") {
+                        Section("Current Disasters (Top 5)") {
                             if currentDisasters.isEmpty {
                                 Text("No current disasters")
                                     .foregroundColor(.secondary)
@@ -102,7 +104,7 @@ struct DisasterListView: View {
                             }
                         }
                         
-                        Section("Past Disasters") {
+                        Section("Past Disasters (Most Recent 5)") {
                             if pastDisasters.isEmpty {
                                 Text("No past disasters")
                                     .foregroundColor(.secondary)

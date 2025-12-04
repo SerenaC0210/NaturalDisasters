@@ -12,8 +12,9 @@ class NASAService {
     
     // Fetch EONET
     func fetchDisasters() async throws -> [DisasterEvent] {
-        let url = URL(string: "https://eonet.gsfc.nasa.gov/api/v2.1/events")!
-        
+        // originally took too long so I limited how much data we fetch from the API
+        let url = URL(string: "https://eonet.gsfc.nasa.gov/api/v2.1/events?limit=50")!
+
         let (data, _) = try await URLSession.shared.data(from: url)
         
         let response = try JSONDecoder().decode(DisasterResponse.self, from: data)
