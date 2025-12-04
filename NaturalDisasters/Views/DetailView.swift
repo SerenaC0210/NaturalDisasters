@@ -10,6 +10,8 @@ import SwiftUI
 struct DetailView: View {
     let event: DisasterEvent
     
+    @State private var showingShareSheet = false // action sheet
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -18,7 +20,7 @@ struct DetailView: View {
                     .font(.title)
                     .bold()
                 
-                // Status Badge
+                // Status
                 HStack {
                     Text(event.isOpen ? String(localized: "status_open") : String(localized: "status_closed"))
                         .font(.subheadline)
@@ -83,7 +85,7 @@ struct DetailView: View {
                 
                 Divider()
                 
-                // Closure Date (if closed)
+                // Closure Date
                 if let closedDate = event.closed {
                     DetailRow(label: String(localized: "closed_on"), value: closedDate)
                 }
@@ -110,6 +112,39 @@ struct DetailView: View {
         }
         .navigationTitle(String(localized: "details_title"))
         .navigationBarTitleDisplayMode(.inline)
+        
+        // toolbar for actions
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    showingShareSheet = true
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+            }
+        }
+        .confirmationDialog("Share Disaster Info", isPresented: $showingShareSheet) {
+            Button("Copy Title") {
+                UIPasteboard.general.string = event.title
+            }
+            Button("Copy ID") {
+                UIPasteboard.general.string = event.id
+            }
+            Button("Copy Coordinates") {
+                if let geo = event.geometries.first, geo.coordinates.count >= 2 {
+                    UIPasteboard.general.string = "\(geo.coordinates[1]), \(geo.coordinates[0])"
+                }
+            }
+            Button("Open in Maps") {
+                if let geo = event.geometries.first, geo.coordinates.count >= 2 {
+                    let url = URL(string: "maps://?ll=\(geo.coordinates[1]),\(geo.coordinates[0])")!
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Choose an action")
+        }
     }
 }
 

@@ -279,6 +279,9 @@
         }
       }
     },
+    "Cancel" : {
+
+    },
     "category_label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -301,6 +304,9 @@
           }
         }
       }
+    },
+    "Choose an action" : {
+
     },
     "closed_on" : {
       "extractionState" : "manual",
@@ -347,6 +353,15 @@
           }
         }
       }
+    },
+    "Copy Coordinates" : {
+
+    },
+    "Copy ID" : {
+
+    },
+    "Copy Title" : {
+
     },
     "current_disasters" : {
       "extractionState" : "manual",
@@ -1058,6 +1073,9 @@
         }
       }
     },
+    "Open in Maps" : {
+
+    },
     "past_disasters" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1194,6 +1212,9 @@
           }
         }
       }
+    },
+    "Share Disaster Info" : {
+
     },
     "sources_label" : {
       "extractionState" : "manual",
@@ -1355,12 +1376,6 @@
           }
         }
       }
-    },
-    "中文" : {
-      "shouldTranslate" : false
-    },
-    "日本語" : {
-      "shouldTranslate" : false
     }
   },
   "version" : "1.0"
