@@ -52,14 +52,14 @@ struct InfoView: View {
             // Version and Build Number
             VStack(spacing: 8) {
                 HStack {
-                    Text("Version:")
+                    Text(String(localized: "version"))
                         .foregroundColor(.secondary)
                     Text(appVersion)
                         .bold()
                 }
                 
                 HStack {
-                    Text("Build:")
+                    Text(String(localized: "build"))
                         .foregroundColor(.secondary)
                     Text(buildNumber)
                         .bold()
@@ -80,7 +80,7 @@ struct InfoView: View {
             Spacer()
         }
         .padding(.top, 40)
-        .navigationTitle("About")
+        .navigationTitle(String(localized: "about_title"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

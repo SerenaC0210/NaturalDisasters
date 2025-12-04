@@ -18,11 +18,11 @@ struct APODView: View {
         NavigationStack {
             ZStack {
                 if isLoading {
-                    ProgressView("Loading...")
+                    ProgressView(String(localized: "loading"))
                 } else if let photo = apodPhoto {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
-                            // Display the image
+                            // Image
                             AsyncImage(url: URL(string: photo.url)) { image in
                                 image
                                     .resizable()
@@ -55,12 +55,30 @@ struct APODView: View {
                         .padding()
                     }
                 } else if let error = errorMessage {
-                    Text("Error: \(error)")
-                        .foregroundColor(.red)
+                    VStack(spacing: 16) {
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.system(size: 50))
+                            .foregroundColor(.orange)
+                        Text(String(localized: "error"))
+                            .font(.headline)
+                        Text(error)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                        Button(String(localized: "retry")) {
+                            Task {
+                                await loadAPOD()
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                 }
             }
-            .navigationTitle("Astronomy Photo")
+            .navigationTitle(String(localized: "apod_title"))
             .task {
+                await loadAPOD()
+            }
+            .refreshable {
                 await loadAPOD()
             }
         }

@@ -11,22 +11,25 @@ import SwiftData
 struct ContentView: View {
     var body: some View {
         TabView {
-            // Tab 1 - Lists
+            // Tab 1 - EONET
             DisasterListsContent()
                 .tabItem {
-                    Label("Disasters", systemImage: "exclamationmark.triangle")
+                    Label(String(localized: "disasters_tab"), systemImage: "exclamationmark.triangle")
+                        .foregroundColor(.accentColor)
                 }
             
             // Tab 2 - APOD
             APODView()
                 .tabItem {
-                    Label("APOD", systemImage: "photo")
+                    Label(String(localized: "apod_tab"), systemImage: "photo")
+                        .foregroundColor(.custom)
                 }
             
             // Tab 3 - Settings
             SettingsView()
                 .tabItem {
-                    Label("Settings", systemImage: "gear")
+                    Label(String(localized: "settings_tab"), systemImage: "gear")
+                        .foregroundColor(.accentColor)
                 }
         }
     }
@@ -65,8 +68,8 @@ struct DisasterListView: View {
             ZStack {
                 if isLoading {
                     VStack {
-                        ProgressView("Loading disasters...")
-                        Text("This may take a moment...")
+                        ProgressView(String(localized: "loading_disasters"))
+                        Text(String(localized: "may_take_moment"))
                             .font(.caption)
                             .foregroundColor(.secondary)
                             .padding(.top, 8)
@@ -76,13 +79,13 @@ struct DisasterListView: View {
                         Image(systemName: "exclamationmark.triangle")
                             .font(.system(size: 50))
                             .foregroundColor(.orange)
-                        Text("Error Loading Data")
+                        Text(String(localized: "error_loading"))
                             .font(.headline)
                         Text(error)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
-                        Button("Retry") {
+                        Button(String(localized: "retry")) {
                             Task {
                                 await loadDisasters()
                             }
@@ -91,9 +94,9 @@ struct DisasterListView: View {
                     }
                 } else {
                     List {
-                        Section("Current Disasters (Top 5)") {
+                        Section(String(localized: "current_disasters")) {
                             if currentDisasters.isEmpty {
-                                Text("No current disasters")
+                                Text(String(localized: "no_current_disasters"))
                                     .foregroundColor(.secondary)
                             } else {
                                 ForEach(currentDisasters) { disaster in
@@ -104,9 +107,9 @@ struct DisasterListView: View {
                             }
                         }
                         
-                        Section("Past Disasters (Most Recent 8)") {
+                        Section(String(localized: "past_disasters")) {
                             if pastDisasters.isEmpty {
-                                Text("No past disasters")
+                                Text(String(localized: "no_past_disasters"))
                                     .foregroundColor(.secondary)
                             } else {
                                 ForEach(pastDisasters) { disaster in
@@ -119,7 +122,7 @@ struct DisasterListView: View {
                     }
                 }
             }
-            .navigationTitle("Disasters")
+            .navigationTitle(String(localized: "disasters_title"))
             .task {
                 await loadDisasters()
             }
@@ -136,7 +139,7 @@ struct DisasterListView: View {
         do {
             disasters = try await nasaService.fetchDisasters()
             
-            // Debug: Check how many open vs closed
+            // debugging
             let openCount = disasters.filter { $0.isOpen }.count
             let closedCount = disasters.filter { !$0.isOpen }.count
             print("Open disasters: \(openCount)")
@@ -156,30 +159,40 @@ struct DisasterRowView: View {
     let disaster: DisasterEvent
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(disaster.title)
-                    .font(.headline)
-                Spacer()
-                Text(disaster.closureStatus)
-                    .font(.caption)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(disaster.isOpen ? Color.red.opacity(0.2) : Color.green.opacity(0.2))
-                    .foregroundColor(disaster.isOpen ? .red : .green)
-                    .cornerRadius(8)
-            }
+        HStack(spacing: 12) {
+            // Disaster icon
+            Image(systemName: disaster.categoryIcon)
+                .font(.title2)
+                .foregroundColor(disaster.categoryColor)
+                .frame(width: 40, height: 40)
+                .background(disaster.categoryColor.opacity(0.2))
+                .cornerRadius(8)
             
-            HStack {
-                Text("ID: \(disaster.id)")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(disaster.title)
+                        .font(.headline)
+                    Spacer()
+                    Text(disaster.isOpen ? String(localized: "status_open") : String(localized: "status_closed"))
+                        .font(.caption)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(disaster.isOpen ? Color.red.opacity(0.2) : Color.green.opacity(0.2))
+                        .foregroundColor(disaster.isOpen ? .red : .green)
+                        .cornerRadius(8)
+                }
                 
-                Spacer()
-                
-                Text(disaster.categoryName)
-                    .font(.caption)
-                    .foregroundColor(.blue)
+                HStack {
+                    Text("\(String(localized: "id_label")): \(disaster.id)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    
+                    Spacer()
+                    
+                    Text(disaster.categoryName)
+                        .font(.caption)
+                        .foregroundColor(.blue)
+                }
             }
         }
         .padding(.vertical, 4)

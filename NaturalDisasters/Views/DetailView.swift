@@ -8,14 +8,51 @@
 import SwiftUI
 import MapKit
 
-import SwiftUI
-
 struct DetailView: View {
     let event: DisasterEvent
+    
+    // Create a map position from the first geometry coordinates
+    private var mapPosition: MapCameraPosition {
+        if let firstGeometry = event.geometries.first,
+           firstGeometry.coordinates.count >= 2 {
+            let coordinate = CLLocationCoordinate2D(
+                latitude: firstGeometry.coordinates[1],
+                longitude: firstGeometry.coordinates[0]
+            )
+            return .region(MKCoordinateRegion(
+                center: coordinate,
+                span: MKCoordinateSpan(latitudeDelta: 10, longitudeDelta: 10)
+            ))
+        }
+        return .automatic
+    }
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                // Map at the top (if coordinates available)
+                if let firstGeometry = event.geometries.first,
+                   firstGeometry.coordinates.count >= 2 {
+                    Map(position: .constant(mapPosition)) {
+                        Annotation(event.title, coordinate: CLLocationCoordinate2D(
+                            latitude: firstGeometry.coordinates[1],
+                            longitude: firstGeometry.coordinates[0]
+                        )) {
+                            ZStack {
+                                Circle()
+                                    .fill(event.categoryColor)
+                                    .frame(width: 40, height: 40)
+                                    .shadow(radius: 3)
+                                
+                                Image(systemName: event.categoryIcon)
+                                    .foregroundColor(.white)
+                                    .font(.title3)
+                            }
+                        }
+                    }
+                    .frame(height: 250)
+                    .cornerRadius(12)
+                }
                 // Title
                 Text(event.title)
                     .font(.title)
@@ -23,7 +60,7 @@ struct DetailView: View {
                 
                 // Status Badge
                 HStack {
-                    Text(event.closureStatus)
+                    Text(event.isOpen ? String(localized: "status_open") : String(localized: "status_closed"))
                         .font(.subheadline)
                         .bold()
                         .padding(.horizontal, 12)
@@ -38,33 +75,33 @@ struct DetailView: View {
                 Divider()
                 
                 // ID
-                DetailRow(label: "ID", value: event.id)
+                DetailRow(label: String(localized: "id_label"), value: event.id)
                 
                 // Category
-                DetailRow(label: "Category", value: event.categoryName)
+                DetailRow(label: String(localized: "category_label"), value: event.categoryName)
                 
                 // Description
                 if let description = event.description, !description.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Description")
+                        Text(String(localized: "description_label"))
                             .font(.headline)
                         Text(description)
                             .font(.body)
                             .foregroundColor(.secondary)
                     }
                 } else {
-                    DetailRow(label: "Description", value: "No description available")
+                    DetailRow(label: String(localized: "description_label"), value: String(localized: "no_description"))
                 }
                 
                 Divider()
                 
                 // Sources
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Sources")
+                    Text(String(localized: "sources_label"))
                         .font(.headline)
                     
                     if event.sources.isEmpty {
-                        Text("No sources available")
+                        Text(String(localized: "no_sources"))
                             .foregroundColor(.secondary)
                             .font(.body)
                     } else {
@@ -88,21 +125,21 @@ struct DetailView: View {
                 
                 // Closure Date (if closed)
                 if let closedDate = event.closed {
-                    DetailRow(label: "Closed On", value: closedDate)
+                    DetailRow(label: String(localized: "closed_on"), value: closedDate)
                 }
                 
                 // Location
                 if let firstGeometry = event.geometries.first {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Location")
+                        Text(String(localized: "location_details"))
                             .font(.headline)
-                        Text("Date: \(firstGeometry.date)")
+                        Text("\(String(localized: "date_label")): \(firstGeometry.date)")
                             .font(.body)
                             .foregroundColor(.secondary)
                         
                         // Coordinates
                         if firstGeometry.coordinates.count >= 2 {
-                            Text("Coordinates: \(firstGeometry.coordinates[1], specifier: "%.4f"), \(firstGeometry.coordinates[0], specifier: "%.4f")")
+                            Text("\(String(localized: "coordinates_label")): \(firstGeometry.coordinates[1], specifier: "%.4f"), \(firstGeometry.coordinates[0], specifier: "%.4f")")
                                 .font(.body)
                                 .foregroundColor(.secondary)
                         }
@@ -111,7 +148,7 @@ struct DetailView: View {
             }
             .padding()
         }
-        .navigationTitle("Details")
+        .navigationTitle(String(localized: "details_title"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

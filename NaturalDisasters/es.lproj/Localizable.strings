@@ -1,0 +1,77 @@
+/* 
+  Localizable.strings
+  NaturalDisasters
+
+  Created by Serena Chen on 12/4/25.
+  
+*/
+
+// Tab Items
+"disasters_tab" = "Desastres";
+"apod_tab" = "APOD";
+"settings_tab" = "Ajustes";
+
+// Disaster List
+"disasters_title" = "Desastres";
+"current_disasters" = "Desastres Actuales (Top 5)";
+"past_disasters" = "Desastres Pasados Recientes (Últimos 8)";
+"no_current_disasters" = "No hay desastres actuales";
+"no_past_disasters" = "No hay desastres pasados";
+"loading_disasters" = "Cargando desastres...";
+"may_take_moment" = "Esto puede tomar un momento...";
+"error_loading" = "Error al Cargar Datos";
+"retry" = "Reintentar";
+
+// Detail View
+"details_title" = "Detalles";
+"id_label" = "ID";
+"category_label" = "Categoría";
+"description_label" = "Descripción";
+"no_description" = "No hay descripción disponible";
+"sources_label" = "Fuentes";
+"no_sources" = "No hay fuentes disponibles";
+"closed_on" = "Cerrado el";
+"location_details" = "Detalles de Ubicación";
+"date_label" = "Fecha";
+"coordinates_label" = "Coordenadas";
+"magnitude_label" = "Magnitud";
+
+// Status
+"status_open" = "Abierto";
+"status_closed" = "Cerrado";
+
+// APOD
+"apod_title" = "Foto Astronómica";
+"loading" = "Cargando...";
+"error" = "Error";
+
+// Settings
+"settings_title" = "Ajustes";
+"appearance_section" = "Apariencia";
+"dark_mode" = "Modo Oscuro";
+"language_section" = "Idioma";
+"language" = "Idioma";
+"notifications_section" = "Notificaciones";
+"enable_notifications" = "Activar Notificaciones";
+"refresh_interval" = "Intervalo de Actualización";
+"30_minutes" = "30 minutos";
+"1_hour" = "1 hora";
+"2_hours" = "2 horas";
+"daily" = "Diario";
+"feedback_section" = "Comentarios";
+"submit_feedback" = "Enviar Comentarios";
+"about_section" = "Acerca de";
+"app_info" = "Información de la App";
+
+// Feedback
+"feedback_title" = "Comentarios";
+"cancel" = "Cancelar";
+"submit" = "Enviar";
+"thank_you" = "¡Gracias!";
+"feedback_submitted" = "Tus comentarios han sido enviados.";
+"ok" = "OK";
+
+// Info View
+"about_title" = "Acerca de";
+"version" = "Versión";
+"build" = "Compilación";

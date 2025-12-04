@@ -1,0 +1,77 @@
+/* 
+  Localizable.strings
+  NaturalDisasters
+
+  Created by Serena Chen on 12/4/25.
+  
+*/
+
+// Tab Items
+"disasters_tab" = "Disasters";
+"apod_tab" = "APOD";
+"settings_tab" = "Settings";
+
+// Disaster List
+"disasters_title" = "Disasters";
+"current_disasters" = "Current Disasters (Top 5)";
+"past_disasters" = "Recent Past Disasters (Last 8)";
+"no_current_disasters" = "No current disasters";
+"no_past_disasters" = "No past disasters";
+"loading_disasters" = "Loading disasters...";
+"may_take_moment" = "This may take a moment...";
+"error_loading" = "Error Loading Data";
+"retry" = "Retry";
+
+// Detail View
+"details_title" = "Details";
+"id_label" = "ID";
+"category_label" = "Category";
+"description_label" = "Description";
+"no_description" = "No description available";
+"sources_label" = "Sources";
+"no_sources" = "No sources available";
+"closed_on" = "Closed On";
+"location_details" = "Location Details";
+"date_label" = "Date";
+"coordinates_label" = "Coordinates";
+"magnitude_label" = "Magnitude";
+
+// Status
+"status_open" = "Open";
+"status_closed" = "Closed";
+
+// APOD
+"apod_title" = "Astronomy Photo";
+"loading" = "Loading...";
+"error" = "Error";
+
+// Settings
+"settings_title" = "Settings";
+"appearance_section" = "Appearance";
+"dark_mode" = "Dark Mode";
+"language_section" = "Language";
+"language" = "Language";
+"notifications_section" = "Notifications";
+"enable_notifications" = "Enable Notifications";
+"refresh_interval" = "Refresh Interval";
+"30_minutes" = "30 minutes";
+"1_hour" = "1 hour";
+"2_hours" = "2 hours";
+"daily" = "Daily";
+"feedback_section" = "Feedback";
+"submit_feedback" = "Submit Feedback";
+"about_section" = "About";
+"app_info" = "App Information";
+
+// Feedback
+"feedback_title" = "Feedback";
+"cancel" = "Cancel";
+"submit" = "Submit";
+"thank_you" = "Thank You!";
+"feedback_submitted" = "Your feedback has been submitted.";
+"ok" = "OK";
+
+// Info View
+"about_title" = "About";
+"version" = "Version";
+"build" = "Build";
