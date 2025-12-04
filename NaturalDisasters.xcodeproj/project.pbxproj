@@ -15,8 +15,6 @@
 		04CBE31D2EE1533B006C413C /* NaturalDisasters.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NaturalDisasters.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		04CBE33E2EE1536A006C413C /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		04CBE38D2EE15CC3006C413C /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		04CBE3B22EE184EC006C413C /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
-		04CBE3B42EE18533006C413C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -102,8 +100,8 @@
 			knownRegions = (
 				en,
 				Base,
-				es,
 				fr,
+				es,
 			);
 			mainGroup = 04CBE3142EE1533B006C413C;
 			minimizedProjectReferenceProxies = 1;
@@ -144,8 +142,6 @@
 			isa = PBXVariantGroup;
 			children = (
 				04CBE38D2EE15CC3006C413C /* LaunchScreen.storyboard */,
-				04CBE3B22EE184EC006C413C /* es */,
-				04CBE3B42EE18533006C413C /* fr */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -213,6 +209,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -270,6 +267,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

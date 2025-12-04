@@ -39,8 +39,6 @@ struct SettingsView: View {
                         Text("English").tag("en")
                         Text("Español").tag("es")
                         Text("Français").tag("fr")
-                        Text("中文").tag("zh-Hans")
-                        Text("日本語").tag("ja")
                     }
                     .pickerStyle(.menu)
                     .onChange(of: selectedLanguage) { oldValue, newValue in
