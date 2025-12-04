@@ -25,7 +25,7 @@ struct APODView: View {
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Click the Image!")
                                 .font(.headline)
-                                .foregroundColor(.blue)
+                                .foregroundColor(.custom)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.bottom, 8)
                             
@@ -92,15 +92,7 @@ struct APODView: View {
                     }
                 }
             }
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text(String(localized: "apod_title"))
-                        .font(.headline)
-                        .foregroundColor(.custom)
-                }
-            }
+            .navigationTitle(String(localized: "apod_title"))
             .task {
                 await loadAPOD()
             }
