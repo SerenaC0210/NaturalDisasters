@@ -8,7 +8,7 @@
 import Foundation
 
 class NASAService {
-    private let apiKey = APIKeys.nasaAPIKey
+    private let apiKey = APIKey.nasaAPIKey
     
     // Fetch EONET
     func fetchDisasters() async throws -> [DisasterEvent] {
