@@ -2,8 +2,8 @@ A Swift-based mobile app that displays natural disasters occurring around the wo
     
 # There are three tabs: Disaster, APOD, Settings
 Disasters Tab 
--  Displays a list of current and recently closed natural disasters 
-- Tapping a disaster opens DetailView, which shows in-depth information 
+- Displays a list of current and recently closed natural disasters 
+- Tapping a disaster opens DetailView, which shows in-depth information (including a map) 
 
 APOD Tab
 - Shows NASA's Astronomy Picture of the Day, including the image, title, and description
