@@ -17,13 +17,17 @@ A Swift-based mobile app that displays natural disasters occurring around the wo
 Pulsing animation for disaster status buttons
 
 ## App Images 
-<img width=250px height=500px alt="loading screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/loading-screen.png" />
-<img width=250px height=500px alt="disaster list" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disasters-list.png" />
-<img width=250px height=500px alt="disaster list continued" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disasters-list-2.png" />
-<img width=250px height=500px alt="disaster details" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disaster-detail.png" />
-<img width=250px height=500px alt="astronomy photo screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/apod-screen.png" />
-<img width=250px height=500px alt="settings screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/settings-screen.png" />
+<p align="center">
+    <img width=250px height=500px alt="loading screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/loading-screen.png" />
+    <img width=250px height=500px alt="disaster list" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disasters-list.png" />
+    <img width=250px height=500px alt="disaster list continued" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disasters-list-2.png" />
+</p>
 
+<p align="center">
+    <img width=250px height=500px alt="disaster details" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/disaster-detail.png" />
+    <img width=250px height=500px alt="astronomy photo screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/apod-screen.png" />
+    <img width=250px height=500px alt="settings screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/settings-screen.png" />
+</p>
 ## API Links
 APOD - https://api.nasa.gov/ 
 EONET - https://eonet.gsfc.nasa.gov/docs/v2.1
