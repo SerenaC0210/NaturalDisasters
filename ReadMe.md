@@ -28,6 +28,7 @@ Pulsing animation for disaster status buttons
     <img width=250px height=500px alt="astronomy photo screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/apod-screen.png" />
     <img width=250px height=500px alt="settings screen" src="https://github.com/SerenaC0210/NaturalDisasters/blob/CustomFeature/README-images/settings-screen.png" />
 </p>
-## API Links
-APOD - https://api.nasa.gov/ 
-EONET - https://eonet.gsfc.nasa.gov/docs/v2.1
+
+### API Links
+- APOD: (https://api.nasa.gov/)
+- EONET: (https://eonet.gsfc.nasa.gov/docs/v2.1)
